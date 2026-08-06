@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纯记 · 隐私政策</title>
+<style>
+:root{--paper:#faf8f4;--ink:#3a3733;--sub:#8c8983;--accent:#d2553f;--line:#e6e2da;--tint:#f6e8e1}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:48px 22px 96px}
+h1{font-size:29px;margin:0 0 6px;letter-spacing:.5px}
+h2{font-size:19px;margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line);color:var(--accent)}
+h2:first-of-type{border-top:none;padding-top:0}
+p{margin:14px 0}
+ul{margin:14px 0;padding-left:22px}
+li{margin:7px 0}
+code{background:var(--tint);color:var(--accent);padding:1px 6px;border-radius:5px;font-size:.9em}
+strong{font-weight:600}
+hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+.tw{overflow-x:auto;margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+th{background:var(--tint);font-weight:600;white-space:nowrap}
+a{color:var(--accent)}
+em{color:var(--sub);font-style:normal;font-size:14px}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#1c1a18;--ink:#e8e4dc;--sub:#9a968e;--accent:#e0705b;--line:#35322e;--tint:#2a221f}
+}
+</style>
+</head>
+<body><div class="wrap">
+<h1>纯记 · 隐私政策</h1>
+<p><strong>最后更新：2026 年 8 月 5 日</strong></p>
+<p>一句话：<strong>纯记不收集你的任何数据。</strong> 我们没有服务器，没有账号系统， 没有接入任何分析、广告或崩溃上报服务。你写的每一个字都留在你自己的设备上。</p>
+<hr>
+<h2>一、我们收集什么</h2>
+<p><strong>什么都不收集。</strong></p>
+<p>纯记没有后端服务器，因此技术上不存在&quot;把你的数据传给我们&quot;这条路径。 具体来说，以下这些常见的做法，纯记<strong>一样都没有</strong>：</p>
+<ul><li>没有账号、注册、登录</li><li>没有统计分析 SDK（友盟、Firebase Analytics、GA 等一概没有）</li><li>没有广告 SDK，不做任何形式的广告投放或用户画像</li><li>没有第三方崩溃上报服务（Crashlytics、Bugly 等）</li><li>不读取通讯录、通话记录、短信、位置、应用列表、设备标识符</li></ul>
+<p>应用的全部第三方依赖是 Google 官方的 AndroidX / Kotlin 基础库 （界面框架、协程、生物识别等），它们不承担数据收集职能。</p>
+<h2>二、你的数据存在哪</h2>
+<p>全部存在<strong>你设备的应用私有目录</strong>里：</p>
+<div class='tw'><table><thead><tr><th>内容</th><th>位置</th></tr></thead><tbody><tr><td>笔记正文、标签、双向链接</td><td>应用私有数据库</td></tr><tr><td>插入的图片、手写涂鸦、语音笔记</td><td>应用私有目录</td></tr><tr><td>版本历史与整库备份（时间机器）</td><td>应用私有目录</td></tr><tr><td>偏好设置（主题、字号等）</td><td>应用私有存储</td></tr></tbody></table></div>
+<p>应用私有目录只有纯记自己能访问，其他应用读不到。</p>
+<p><strong>卸载应用时，这些数据会被系统一并删除</strong>——所以卸载前请先用 「设置 → 导入导出」导出你的笔记，或确认云端同步已完成。</p>
+<h2>三、联网行为</h2>
+<p>纯记只在<strong>一种情况</strong>下联网：<strong>你自己开启并配置了 WebDAV 同步</strong>。</p>
+<ul><li>连接的是<strong>你自己填写的服务器地址</strong>（坚果云、NAS、任意 WebDAV 服务）， 数据在你和你选择的服务商之间传输，<strong>不经过我们</strong>——我们也没有服务器可经过。</li><li>账号与密码通过系统 Keystore 加密后保存在本地。</li><li>你可以额外设置一个<strong>加密密码</strong>，开启后上传到云端的内容是密文， 服务商也读不到你写了什么。这个密码<strong>只存在你的设备上</strong>， 忘记了我们无法帮你找回。</li></ul>
+<p>不配置同步的话，纯记<strong>全程不联网</strong>。</p>
+<p>导出 PDF 功能会使用系统的网页渲染组件排版，但加载的是本地生成的内容、 不访问网络。</p>
+<h2>四、权限说明</h2>
+<p>纯记<strong>主动申请 4 个</strong>权限，每个都对应一个你能看见的功能：</p>
+<div class='tw'><table><thead><tr><th>权限</th><th>用途</th><th>不给会怎样</th></tr></thead><tbody><tr><td>网络</td><td>仅用于你配置的 WebDAV 同步</td><td>不能同步，其他功能正常</td></tr><tr><td>通知</td><td>笔记提醒到点时通知你</td><td>提醒不会弹出，闹钟仍会记录</td></tr><tr><td>开机自启</td><td>重启手机后恢复你已设的提醒</td><td>重启后已设的提醒会失效</td></tr><tr><td>录音</td><td>你点「语音笔记」录音时</td><td>不能录语音，其他功能正常</td></tr></tbody></table></div>
+<p>你在应用商店页面上还会看到另外 <strong>6 个</strong>权限。它们不是纯记主动申请的， 而是所用的 <strong>Google 官方基础库</strong>自带声明——我们如实列在这里，不藏着：</p>
+<div class='tw'><table><thead><tr><th>权限</th><th>来自</th><th>实际用途</th></tr></thead><tbody><tr><td>唤醒锁定</td><td>后台任务库</td><td>周期同步任务执行期间保持设备不休眠</td></tr><tr><td>查看网络连接</td><td>后台任务库</td><td>判断&quot;有网时再同步&quot;这个条件</td></tr><tr><td>前台服务</td><td>后台任务库</td><td><strong>纯记没有使用</strong>，是库的声明</td></tr><tr><td>生物识别 / 指纹</td><td>生物识别库</td><td>应用锁与私密笔记的身份验证</td></tr></tbody></table></div>
+<p>这些库都是 Google 官方发布的界面与系统能力组件，<strong>不承担数据收集职能</strong>。</p>
+<p>插入图片和拍照走的是系统选择器，<strong>不需要</strong>相册或相机权限—— 纯记只拿到你主动挑选的那一张，看不到你的相册。</p>
+<h2>五、崩溃信息</h2>
+<p>万一应用崩溃，纯记会把错误信息写进<strong>设备本地</strong>的一个文件， 下次启动时显示给你看。<strong>这份信息不会自动发送到任何地方</strong>， 是否要复制出来反馈给我们，完全由你决定。</p>
+<h2>六、私密笔记与应用锁</h2>
+<ul><li>私密笔记与应用锁使用系统生物识别（指纹 / 面容）或锁屏密码验证， 纯记<strong>不接触也不保存</strong>你的生物特征——验证由 Android 系统完成， 只把&quot;通过 / 未通过&quot;的结果告诉应用。</li><li>私密空间开启期间会禁止截屏、并在最近任务列表中隐藏内容。</li></ul>
+<h2>七、儿童隐私</h2>
+<p>纯记不面向 13 周岁以下儿童设计，也不会有意收集儿童信息—— 事实上它不收集任何人的信息。</p>
+<h2>八、你的权利</h2>
+<p>因为我们不持有你的任何数据，所以不存在&quot;向我们申请查阅 / 更正 / 删除&quot;这回事。 你对数据有完全的控制：</p>
+<ul><li><strong>查看与修改</strong>：应用内直接操作</li><li><strong>导出</strong>：设置 → 导入导出，导出为标准 Markdown 文件</li><li><strong>删除</strong>：应用内删除，或卸载应用（会一并清除本地数据）</li><li><strong>停止同步</strong>：设置 → 同步，清空配置即可；已上传到你自己云盘的文件由你自行管理</li></ul>
+<h2>九、政策变更</h2>
+<p>如果未来版本引入了新的数据处理方式，我们会更新本政策并在应用内显著提示。 不会出现&quot;静默改条款&quot;的情况。</p>
+<h2>十、联系我们</h2>
+<p>对隐私有任何疑问，可以通过以下方式联系：</p>
+<ul><li>邮箱：allenlee.aipm@google.com</li></ul>
+<hr>
+<p><em>本文件同时是应用商店隐私政策页的正文来源。</em></p>
+<p><em>若后续接入任何第三方 SDK，必须回来同步修改第一节与第四节。</em></p>
+</div></body>
+</html>
