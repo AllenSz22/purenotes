@@ -1,128 +1,158 @@
 # 纯记 · 隐私政策
 
-**最后更新：2026 年 12 月 19 日**
+更新日期 2026 年 12 月 26 日
 
-一句话：**纯记不收集你的任何数据。** 我们没有服务器，没有账号系统，
-没有接入任何分析、广告或崩溃上报服务。笔记保存在本机，你可以主动导出或设置同步。
+## 一、我们如何处理数据
 
----
+使用纯记无需注册。笔记默认保存在本机，开发者没有接收笔记或录音的后台服务。我们不收集你的笔记或录音，也没有接入广告、统计分析或第三方崩溃上报服务。你可以选择同步、下载模型、导出或分享，具体范围见下文。
 
-## 一、我们收集什么
+## 二、设备上的内容与备份
 
-**什么都不收集。**
+笔记、附件、草稿、历史版本、时间机器备份和偏好设置保存在应用私有空间。应用锁和私密笔记由 Android 验证身份。纯记只接收验证结果，不读取指纹或面容数据。设为私密会限制应用内访问，仍可能备份和同步。
 
-纯记没有后端服务器，因此技术上不存在"把你的数据传给我们"这条路径。
-具体来说，以下这些常见的做法，纯记**一样都没有**：
+按设备设置，Android 可能备份或迁移笔记库、草稿和部分偏好。WebDAV 配置及口令文件不随系统云备份或设备直传迁移。笔记附件目录不纳入系统云备份，换机直传时可能随迁。
 
-- 没有账号、注册、登录
-- 没有统计分析 SDK（友盟、Firebase Analytics、GA 等一概没有）
-- 没有广告 SDK，不做任何形式的广告投放或用户画像
-- 没有第三方崩溃上报服务（Crashlytics、Bugly 等）
-- 不读取通讯录、通话记录、短信、位置、应用列表、设备标识符
+## 三、你选择的 WebDAV 同步
 
-纯记使用 AndroidX、Kotlin、网络通信和本地音频处理等组件。离线转写和纪要功能使用本机推理组件。我们不通过这些组件收集你的笔记或录音。
+测试连接或同步时，纯记直接连接你指定的服务器并发送登录凭据。启用后可自动同步普通笔记、私密笔记、回收站、附件和删除操作。附件包括图片、手写内容和直接插入笔记的普通语音附件。服务商按其政策处理收到的数据。
 
-## 二、你的数据存在哪
+请优先使用 HTTPS。HTTP 缺少传输加密，登录凭据和内容有被截取的风险。可另设加密口令来保护云端笔记正文和附件。服务器仍可看到同步标识、修改时间等信息。内容加密不能替代 HTTPS，开发者也无法找回口令。
 
-全部存在**你设备的应用私有目录**里：
+服务器地址和用户名保存在本机。纯记使用 Android Keystore 管理的密钥加密保存新写入的应用密码和加密口令。若旧版明文密码迁移失败，纯记会保留原记录并暂停同步。请解锁设备后重试或重新配置。
 
-| 内容 | 位置 |
-|---|---|
-| 笔记正文、标签、双向链接 | 应用私有数据库 |
-| 插入的图片、手写涂鸦、语音笔记 | 应用私有目录 |
-| 版本历史与整库备份（时间机器） | 应用私有目录 |
-| 偏好设置（主题、字号等） | 应用私有存储 |
+## 四、录音和离线处理
 
-应用私有目录只有纯记自己能访问，其他应用读不到。
-**卸载应用时，这些数据会被系统一并删除**——所以卸载前请先用
-「设置 → 导入导出」导出你的笔记，或确认云端同步已完成。
+只有你主动录音或口述并允许使用麦克风，纯记才会采集声音。录音笔记使用麦克风前台服务，切换应用后可继续录制。你可返回纯记或在通知中点「停止录音」。停止后结束采集并保存录音。请事先取得参与者必要的同意。
 
-**录音笔记与本机处理**
+独立的会议原音、逐字稿、纪要草稿、人名或术语提示和模型保存在本机，不随笔记通过 WebDAV 同步，也不纳入 Android 自动备份。兼容设备装好模型后，可在本机转写、整理纪要和问答。插入笔记的文字随笔记同步。需要留存原音时，请从录音详情单独导出。
 
-录音笔记的原音、逐字稿、纪要草稿和下载或导入的模型保存在本机的应用私有目录，不随笔记通过 WebDAV 同步，也不纳入 Android 系统自动备份。兼容设备安装相应模型后，转写和纪要整理在设备上完成，无需把录音发给开发者或云端模型服务。
+## 五、下载模型
 
-你把逐字稿或纪要插入笔记后，这部分文字会随笔记按你的同步设置处理。如需保留原音，请在卸载应用或更换设备前从录音详情中单独导出。导出的副本保存在你选择的位置。
+你确认下载或继续下载后，纯记通过 HTTPS 从魔搭（ModelScope）或 Hugging Face 请求指定文件，失败时可能切换来源。下载站和内容分发服务会收到 IP 地址及文件请求。请求不包含你的笔记、录音、逐字稿、纪要或同步凭据。你也可以从本地导入模型。
 
-## 三、联网行为
+## 六、权限和系统功能
 
-**你选择下载离线模型时**
+网络和网络状态用于同步、下载模型及判断是否使用计费网络。通知用于笔记提醒和录音控制。关闭通知可能看不到这些内容，仍可回到纯记停止录音。开机广播用于重新安排提醒。前台服务和唤醒锁支持持续录音，周期同步也可能使用唤醒锁。拒绝麦克风权限仍可写文字笔记。
 
-你可以只下载转写模型，也可以安装用于生成纪要和问答的文本模型。纯记只在你确认下载或继续下载后，通过 HTTPS 向魔搭（ModelScope）或 Hugging Face 请求指定的模型文件。连接或校验失败时，应用会尝试另一个来源。下载站及其内容分发服务会收到你的 IP 地址和模型文件请求。请求中不包含你的笔记、录音、逐字稿、纪要或同步账号信息。
+插图和拍照使用系统选择器或相机应用，无需授予纯记整个相册或相机的访问权限。分享、导出、打印或打开外部链接时，你选择的应用、存储服务或网站会接收相应内容或地址。
 
-你可以暂停下载，或清除尚未完成的下载。选择从本地导入模型时，纯记无需访问下载站。安装完成后，转写和纪要可离线使用。
+## 七、查看、删除和保留
 
-**你自己开启并配置 WebDAV 同步时**
+你可以编辑笔记、清空回收站、删除时间机器备份，并在「设置 → 录音与模型」管理本机文件。删除笔记后，独立录音和备份可能仍在。需要导出时，可在「设置 → 导入导出」导出 Markdown，私密笔记和回收站内容会跳过。
 
-- 连接的是**你自己填写的服务器地址**（坚果云、NAS、任意 WebDAV 服务），
-  数据在你和你选择的服务商之间传输，**不经过我们**——我们也没有服务器可经过。
-- 账号与密码通过系统 Keystore 加密后保存在本地。
-- 你可以额外设置一个**加密密码**，开启后上传到云端的内容是密文，
-  服务商也读不到你写了什么。这个密码**只存在你的设备上**，
-  忘记了我们无法帮你找回。
+卸载会清除应用本地数据。请先保存重要内容。已导出、分享、同步或由系统备份的副本需在相应位置另行管理。可在 WebDAV 服务商处撤销应用密码。
 
-如果不配置同步，也不主动下载模型，以上功能不会发起网络请求。
+发生崩溃时，纯记可在本机暂存错误信息，下次启动时尝试读取、删除文件并显示报告。纯记不会自动向开发者上报。若你主动联系开发者，请先移除报告中的敏感内容。
 
-导出 PDF 功能会使用系统的网页渲染组件排版，但加载的是本地生成的内容、
-不访问网络。
+## 八、儿童、政策变更和联系
 
-## 四、权限说明
+纯记不面向未满 13 周岁的儿童。数据处理方式发生重要变化时，我们会更新本政策并在应用内提示。
 
-纯记会用到下列权限和系统功能。麦克风和通知由你在系统设置中控制，部分权限由 Android 在安装时授予。
+如有疑问，或希望处理你主动发送的反馈，请联系纯记开发者。  
+allenlee.aipm@gmail.com
 
-| 权限 | 用途 | 功能限制 |
-|---|---|---|
-| 网络 `INTERNET` | 按你的设置连接 WebDAV 服务器，或在你确认后下载离线模型 | 无网络时可以继续在本机记笔记 |
-| 通知 `POST_NOTIFICATIONS` | 显示笔记提醒和录音中的通知 | 关闭通知后可能看不到提醒和录音控制，可回到纯记停止录音 |
-| 开机自启 `RECEIVE_BOOT_COMPLETED` | 设备重启后重新安排你已设置的提醒 | 无法重排时提醒可能失效 |
-| 麦克风 `RECORD_AUDIO` | 你主动开始语音笔记、录音笔记或语音输入时采集声音 | 拒绝后无法录音，仍可编辑文字笔记 |
-| 前台服务 `FOREGROUND_SERVICE` | 在录音期间维持正在执行的任务 | 服务不可用时录音可能无法启动或持续 |
-| 麦克风前台服务 `FOREGROUND_SERVICE_MICROPHONE` | 让你启动的录音笔记在切换应用后继续录制 | 服务不可用时无法保持后台录音 |
-| 唤醒锁定 `WAKE_LOCK` | 录音期间或执行周期同步任务时保持处理器运行 | 设备休眠时任务可能中断 |
+# 純記 · 隱私權政策
 
-**如何停止录音**
+更新日期 2026 年 12 月 26 日
 
-你点击「开始录音」并授予麦克风权限后，录音笔记才会开始录制。切换到桌面或其他应用时，录音可以继续。你可以回到纯记停止录音，也可以在录音通知中点「停止录音」。停止后，纯记会结束本次麦克风采集并保存已录制的内容。
+## 一、我們如何處理資料
 
-纯记还使用系统组件检查同步所需的网络连接和模型下载时的计费网络状态，并通过系统生物识别或指纹验证保护应用锁与私密笔记。
+使用純記無須註冊。筆記預設儲存在這部裝置上，開發者沒有接收筆記或錄音的後端服務。我們不收集你的筆記或錄音，也未使用廣告、統計分析或第三方當機回報服務。你可以選擇同步、下載模型、匯出或分享，範圍如下。
 
-插入图片和拍照走的是系统选择器，**不需要**相册或相机权限——
-纯记只拿到你主动挑选的那一张，看不到你的相册。
+## 二、裝置上的內容與備份
 
-## 五、崩溃信息
+筆記、附件、草稿、歷史版本、時間機器備份和偏好設定儲存在應用程式的專屬空間。應用程式鎖和私密筆記由 Android 驗證身分。純記只接收驗證結果，不讀取指紋或臉部資料。設為私密會限制應用程式內的存取，仍可能備份和同步。
 
-万一应用崩溃，纯记会把错误信息写进**设备本地**的一个文件，
-下次启动时显示给你看。**这份信息不会自动发送到任何地方**，
-是否要复制出来反馈给我们，完全由你决定。
+依裝置設定，Android 可能備份或移轉筆記資料庫、草稿和部分偏好設定。WebDAV 設定及密碼檔案不會透過系統雲端備份或裝置間直接傳輸移轉。筆記附件資料夾不會納入系統雲端備份，換機時可能直接傳輸到新裝置。
 
-## 六、私密笔记与应用锁
+## 三、你選擇的 WebDAV 同步
 
-- 私密笔记与应用锁使用系统生物识别（指纹 / 面容）或锁屏密码验证，
-  纯记**不接触也不保存**你的生物特征——验证由 Android 系统完成，
-  只把"通过 / 未通过"的结果告诉应用。
-- 私密空间开启期间会禁止截屏、并在最近任务列表中隐藏内容。
+測試連線或同步時，純記會直接連線至你指定的伺服器並傳送登入資訊。啟用後可自動同步一般筆記、私密筆記、垃圾桶、附件和刪除操作。附件包括圖片、手寫內容和直接插入筆記的一般語音附件。服務供應商會依其政策處理收到的資料。
 
-## 七、儿童隐私
+請優先使用 HTTPS。HTTP 缺少傳輸加密，登入資訊和內容有遭攔截的風險。可另設加密密碼來保護雲端筆記內文和附件。伺服器仍可看見同步識別碼、修改時間等資訊。內容加密無法取代 HTTPS，開發者也無法復原密碼。
 
-纯记不面向 13 周岁以下儿童设计，也不会有意收集儿童信息——
-事实上它不收集任何人的信息。
+伺服器網址和使用者名稱儲存在這部裝置上。純記使用 Android Keystore 管理的金鑰，加密儲存新寫入的應用程式密碼和加密密碼。若舊版未加密的密碼移轉失敗，純記會保留原紀錄並暫停同步。請解鎖裝置後重試或重新設定。
 
-## 八、你的权利
+## 四、錄音與離線處理
 
-因为我们不持有你的任何数据，所以不存在"向我们申请查阅 / 更正 / 删除"这回事。
-你对数据有完全的控制：
+只有你主動錄音或口述並允許使用麥克風，純記才會收音。錄音筆記使用麥克風前景服務，切換應用程式後仍可繼續錄音。你可以回到純記或在通知中點選「停止錄音」。停止後會結束收音並儲存錄音。請事先取得參與者必要的同意。
 
-- **查看与修改**：应用内直接操作
-- **导出**：设置 → 导入导出，导出为标准 Markdown 文件
-- **删除**：应用内删除，或卸载应用（会一并清除本地数据）
-- **停止同步**：设置 → 同步，清空配置即可；已上传到你自己云盘的文件由你自行管理
+獨立的會議原音、逐字稿、紀要草稿、人名或術語提示和模型儲存在這部裝置上，不會隨筆記透過 WebDAV 同步，也不會納入 Android 自動備份。相容裝置裝好模型後，可在裝置上轉寫、整理紀要和問答。插入筆記的文字會隨筆記同步。若要保留原音，請從錄音詳情另行匯出。
 
-## 九、政策变更
+## 五、下載模型
 
-如果未来版本引入了新的数据处理方式，我们会更新本政策并在应用内显著提示。
-不会出现"静默改条款"的情况。
+你確認下載或繼續下載後，純記透過 HTTPS 向魔搭（ModelScope）或 Hugging Face 要求指定檔案，失敗時可能切換來源。下載網站和內容傳遞服務會收到 IP 位址及檔案請求。請求不包含你的筆記、錄音、逐字稿、紀要或同步登入資訊。你也可以從裝置匯入模型。
 
-## 十、联系我们
+## 六、權限與系統功能
 
-对隐私有任何疑问，可以通过以下方式联系：
+網路和網路狀態用於同步、下載模型及判斷是否使用計量付費網路。通知用於筆記提醒和錄音控制。關閉通知後可能看不到這些內容，仍可回到純記停止錄音。開機廣播用於重新安排提醒。前景服務和喚醒鎖定支援持續錄音，定期同步也可能使用喚醒鎖定。拒絕麥克風權限仍可撰寫文字筆記。
 
-- 邮箱：allenlee.aipm@google.com
+插入圖片和拍照會使用系統選擇器或相機應用程式，無須授予純記存取整個相簿或相機的權限。分享、匯出、列印或開啟外部連結時，你選擇的應用程式、儲存服務或網站會收到相應內容或網址。
+
+## 七、檢視、刪除與保留
+
+你可以編輯筆記、清空垃圾桶、刪除時間機器備份，並在「設定 → 錄音與模型」管理裝置上的檔案。刪除筆記後，獨立錄音和備份可能仍在。需要匯出時，可在「設定 → 匯入與匯出」匯出 Markdown，私密筆記和垃圾桶內容會略過。
+
+解除安裝會清除應用程式在裝置上的資料。請先儲存重要內容。已匯出、分享、同步或由系統備份的副本須在相應位置另行管理。可向 WebDAV 服務供應商撤銷應用程式密碼。
+
+發生當機時，純記可在裝置上暫存錯誤資訊，下次啟動時嘗試讀取、刪除檔案並顯示報告。純記不會自動向開發者回報。若你主動聯絡開發者，請先移除報告中的敏感內容。
+
+## 八、兒童、政策變更與聯絡方式
+
+純記不以未滿 13 歲的兒童為使用對象。資料處理方式有重大變更時，我們會更新本政策並在應用程式內提示。
+
+如有疑問，或希望處理你主動傳送的意見，請聯絡純記開發者。  
+allenlee.aipm@gmail.com
+
+# PureNotes Privacy Policy
+
+Updated December 26, 2026
+
+## 1. How we handle your data
+
+You can use PureNotes without an account. Your notes stay on your device by default. The developer has no backend that receives your notes or recordings. We do not collect your notes or audio or use advertising, analytics or third-party crash reporting services. You can choose to sync, download models, export or share as explained below.
+
+## 2. Local storage and backups
+
+PureNotes stores notes, attachments, drafts, version history, Time Machine backups and preferences in private app storage. Android verifies your identity for App Lock and private notes. PureNotes only receives the result and cannot read your fingerprint or face data. Marking a note private restricts access in the app. It can still be backed up and synced.
+
+Depending on your settings, Android may back up or transfer the notes database, drafts and some preferences. WebDAV settings and credential files are excluded from system cloud backup and direct device transfer. The note attachments folder is excluded from system cloud backup but may transfer directly to a new device.
+
+## 3. Optional WebDAV sync
+
+When you test a connection or sync, PureNotes sends login credentials directly to the server you choose. Automatic sync can include regular notes, private notes, notes in Trash, attachments and deletions. Attachments include images, drawings and voice clips inserted directly into notes. Your provider handles this data under its own policy.
+
+Use HTTPS whenever possible. HTTP does not encrypt traffic, so credentials and content may be intercepted. You can set a separate encryption passphrase to protect note text and attachments on the server. The server can still see sync identifiers and modification times. Content encryption cannot replace HTTPS. The developer cannot recover your passphrase.
+
+The server address and username are stored locally. PureNotes encrypts newly saved app passwords and passphrases with a key managed by Android Keystore. If migration of an older unencrypted password fails, PureNotes keeps the original record and pauses sync. Unlock your device and retry or set up sync again.
+
+## 4. Recording and offline processing
+
+PureNotes captures audio only when you start recording or dictating and grant microphone access. A microphone foreground service lets a recording continue when you switch apps. Return to PureNotes or tap Stop recording in the notification to end capture and save the recording. Obtain any required consent from participants first.
+
+Original meeting audio, transcripts, draft minutes, name or terminology hints and models stay on the device. These separate files are excluded from WebDAV sync and Android automatic backups. Compatible devices can transcribe, summarize and answer questions locally once the relevant models are installed. Text you add to a note syncs with that note. Export original audio separately from recording details to keep a copy.
+
+## 5. Downloading models
+
+When you confirm a download or resume it, PureNotes requests the files over HTTPS from ModelScope or Hugging Face. It may switch sources if a transfer fails. The download sites and their content delivery services receive your IP address and file requests. Requests contain no notes, recordings, transcripts, summaries or sync credentials. You can also import models from local storage.
+
+## 6. Permissions and system features
+
+Network access and connection status support sync, downloads and metered network checks. Notifications show reminders and recording controls. If you turn them off, you can still stop recording in the app. After a restart, PureNotes reschedules reminders. A foreground service and a wake lock support ongoing recording. Scheduled sync may also use a wake lock. You can write text notes without microphone access.
+
+PureNotes uses the system picker or camera app to add photos without requiring full photo library or camera access. When you share, export, print or open external links, the app, storage service or website you select receives the relevant content or address.
+
+## 7. Access, deletion and retention
+
+You can edit notes, empty Trash, delete Time Machine backups and manage local files in Settings → Recordings & models. Separate recordings and backups may remain after you delete a note. Markdown export in Settings → Import & export skips private notes and notes in Trash.
+
+Uninstalling removes local app data. Save important content first. Manage exported, shared, synced and system backup copies separately where they are stored. You can revoke the app password through your WebDAV provider.
+
+After a crash, PureNotes may temporarily store error details on your device. At the next launch it tries to read and delete the file and display the report. PureNotes does not send it to the developer automatically. Remove sensitive information before contacting the developer.
+
+## 8. Children, changes and contact
+
+PureNotes is not designed for children under 13. If our data practices change materially, we will update this policy and notify you in the app.
+
+For privacy questions or requests about feedback you choose to send, contact the PureNotes developer.  
+allenlee.aipm@gmail.com
